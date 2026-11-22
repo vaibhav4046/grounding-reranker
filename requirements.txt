@@ -1,0 +1,9 @@
+# torch: install separately for your CUDA version, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+transformers
+datasets
+sentencepiece
+protobuf
+scikit-learn
+numpy
+pytest

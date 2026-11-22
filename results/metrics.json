@@ -1,0 +1,162 @@
+{
+  "n_test": 55197,
+  "models": {
+    "finetuned": {
+      "n": 55197,
+      "accuracy": 0.9078573110857474,
+      "precision": 0.9065471045808124,
+      "recall": 0.9099551764025449,
+      "f1": 0.9082479434261799,
+      "macro_f1": 0.9078556408663231,
+      "ece": 0.01934149288753203,
+      "threshold": 0.5,
+      "confusion": {
+        "tp": 25173,
+        "fp": 2595,
+        "fn": 2491,
+        "tn": 24938
+      },
+      "eval_seconds": 96.3
+    },
+    "zero_shot_nli": {
+      "n": 55197,
+      "accuracy": 0.6993677192601048,
+      "precision": 0.8213539247561542,
+      "recall": 0.5113866396761133,
+      "f1": 0.6303243628586704,
+      "macro_f1": 0.6885020281609324,
+      "ece": 0.26846959478266397,
+      "threshold": 0.5,
+      "confusion": {
+        "tp": 14147,
+        "fp": 3077,
+        "fn": 13517,
+        "tn": 24456
+      }
+    },
+    "zero_shot_nli_val_threshold": {
+      "n": 55197,
+      "accuracy": 0.7017772705038318,
+      "precision": 0.7214644368006958,
+      "recall": 0.6596298438403702,
+      "f1": 0.6891629057537247,
+      "macro_f1": 0.7012853197222757,
+      "ece": 0.26846959478266397,
+      "threshold": 0.01,
+      "confusion": {
+        "tp": 18248,
+        "fp": 7045,
+        "fn": 9416,
+        "tn": 20488
+      }
+    },
+    "lexical_lr": {
+      "n": 55197,
+      "accuracy": 0.62103012844901,
+      "precision": 0.6250648869113831,
+      "recall": 0.6093840370156159,
+      "f1": 0.6171248672987517,
+      "macro_f1": 0.620990697637898,
+      "ece": 0.05253113158877773,
+      "threshold": 0.5,
+      "confusion": {
+        "tp": 16858,
+        "fp": 10112,
+        "fn": 10806,
+        "tn": 17421
+      }
+    },
+    "majority_class": {
+      "accuracy": 0.501186658695219
+    }
+  },
+  "breakdown": {
+    "finetuned": {
+      "label3=NOT ENOUGH INFO": {
+        "n": 7268,
+        "accuracy": 0.8861
+      },
+      "label3=REFUTES": {
+        "n": 20265,
+        "accuracy": 0.9128
+      },
+      "label3=SUPPORTS": {
+        "n": 27664,
+        "accuracy": 0.91
+      },
+      "revision_type=real": {
+        "n": 34481,
+        "accuracy": 0.9072
+      },
+      "revision_type=synthetic": {
+        "n": 20716,
+        "accuracy": 0.9089
+      }
+    },
+    "zero_shot_nli": {
+      "label3=NOT ENOUGH INFO": {
+        "n": 7268,
+        "accuracy": 0.9151
+      },
+      "label3=REFUTES": {
+        "n": 20265,
+        "accuracy": 0.8786
+      },
+      "label3=SUPPORTS": {
+        "n": 27664,
+        "accuracy": 0.5114
+      },
+      "revision_type=real": {
+        "n": 34481,
+        "accuracy": 0.6584
+      },
+      "revision_type=synthetic": {
+        "n": 20716,
+        "accuracy": 0.7676
+      }
+    },
+    "lexical_lr": {
+      "label3=NOT ENOUGH INFO": {
+        "n": 7268,
+        "accuracy": 0.7574
+      },
+      "label3=REFUTES": {
+        "n": 20265,
+        "accuracy": 0.588
+      },
+      "label3=SUPPORTS": {
+        "n": 27664,
+        "accuracy": 0.6094
+      },
+      "revision_type=real": {
+        "n": 34481,
+        "accuracy": 0.6243
+      },
+      "revision_type=synthetic": {
+        "n": 20716,
+        "accuracy": 0.6156
+      }
+    }
+  },
+  "latency": {
+    "gpu_fp16_batch1": {
+      "median_ms": 13.28,
+      "p95_ms": 22.81,
+      "n": 300
+    },
+    "gpu_fp16_pairs_per_s_batch64": 464.9,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cpu_fp32_batch1": {
+      "median_ms": 63.42,
+      "p95_ms": 82.94,
+      "n": 100
+    },
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel (8 torch threads)",
+    "lexical_batch1": {
+      "median_ms": 0.17,
+      "p95_ms": 0.35,
+      "n": 100
+    }
+  },
+  "torch": "2.14.1+cu126"
+}

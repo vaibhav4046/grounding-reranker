@@ -1,0 +1,36 @@
+{
+  "seed": 13,
+  "source": "tals/vitaminc",
+  "splits": {
+    "train": {
+      "n": 60000,
+      "label3": {
+        "NOT ENOUGH INFO": 8576,
+        "REFUTES": 21361,
+        "SUPPORTS": 30063
+      },
+      "supported_rate": 0.501,
+      "sha256": "8b15836608fe71a67c460873e4fbc3b9ab0c6e9f5d5a8afcb63a13254e3b331f"
+    },
+    "val": {
+      "n": 5000,
+      "label3": {
+        "SUPPORTS": 2497,
+        "REFUTES": 1786,
+        "NOT ENOUGH INFO": 717
+      },
+      "supported_rate": 0.4994,
+      "sha256": "bd4a2f51a2478e1a140ae314d6292205486e453692c6381f1315c9e8537c5afb"
+    },
+    "test": {
+      "n": 55197,
+      "label3": {
+        "NOT ENOUGH INFO": 7268,
+        "REFUTES": 20265,
+        "SUPPORTS": 27664
+      },
+      "supported_rate": 0.5012,
+      "sha256": "1e6902c5058f4172e9bd1ef28731fcc0825e138d59080c7289e04d75cf00de94"
+    }
+  }
+}
