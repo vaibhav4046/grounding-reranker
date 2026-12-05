@@ -3,10 +3,13 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"  # the model smoke test uses a tiny random config; nothing is downloaded
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scikit-learn pytest
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers numpy scikit-learn pytest
       - run: pytest -q

@@ -12,10 +12,12 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer
 class CrossEncoder(nn.Module):
     """Encodes "[CLS] claim [SEP] passage [SEP]" and scores P(passage supports claim)."""
 
-    def __init__(self, backbone: str, dropout: float = 0.1, pretrained: bool = True):
+    def __init__(self, backbone: str, dropout: float = 0.1, pretrained: bool = True, config=None):
         super().__init__()
         self.backbone_name = backbone
-        if pretrained:
+        if config is not None:  # explicit config, random init, no Hub access (used by tests)
+            self.encoder = AutoModel.from_config(config)
+        elif pretrained:
             self.encoder = AutoModel.from_pretrained(backbone)
         else:  # architecture only; weights come from a saved state_dict
             self.encoder = AutoModel.from_config(AutoConfig.from_pretrained(backbone))
