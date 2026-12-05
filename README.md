@@ -56,8 +56,10 @@ Accuracy by original label (fine-tuned): SUPPORTS 0.910, REFUTES 0.913, NOT ENOU
 It is similar on real Wikipedia revisions (0.907) and synthetic claims (0.909).
 
 **Stricter thresholds.** If a false "supported" costs more than a false alarm, which is usual
-for citations, raise the threshold. These figures come from the rounded probabilities in the
-predictions file:
+for citations, raise the threshold. These figures come from the rounded probabilities in
+`results/test_predictions.jsonl`. That file is gitignored and not committed, so this table is
+not backed by a file in the repo; `python evaluate.py --ckpt checkpoints/best` with the v0.1.0
+weights regenerates it:
 
 | Threshold | Precision | Recall | Accuracy |
 |---|---|---|---|
