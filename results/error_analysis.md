@@ -4,8 +4,10 @@ The fine-tuned model misclassifies 5,084 of 55,197 test pairs (9.2%). I shuffled
 `random.Random(13)`, read the first 30, and grouped 20 of them by cause below. The other 10 were
 repeats of these patterns. `p` is the fine-tuned model's P(supported). `gold` is the original
 VitaminC label (SUPPORTS → supported; REFUTES or NOT ENOUGH INFO → not supported). IDs are
-VitaminC `unique_id`s, so every row can be looked up in `results/test_predictions.jsonl` after
-running `evaluate.py`.
+VitaminC `unique_id`s shortened to `prefix…suffix` for width. The full IDs and probabilities
+live in `results/test_predictions.jsonl`, which is gitignored and not committed. To find a row,
+match the ID prefix/suffix and claim text against the public VitaminC test split, or
+regenerate the predictions file by running `evaluate.py` with the v0.1.0 release checkpoint.
 
 These groupings are my own reading of the examples. Counts come from a sample of 30, so they are
 not error rates.
