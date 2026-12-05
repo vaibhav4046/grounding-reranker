@@ -1,5 +1,7 @@
 # grounding-reranker
 
+[![tests](https://github.com/vaibhav4046/grounding-reranker/actions/workflows/tests.yml/badge.svg)](https://github.com/vaibhav4046/grounding-reranker/actions/workflows/tests.yml)
+
 A small PyTorch cross-encoder that answers one question: **does this cited passage actually
 support this claim?** A RAG system with claim-level citations needs this check after
 retrieval, because a passage can be on-topic and still not back the sentence that cites it.
@@ -120,7 +122,7 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 python prepare_data.py --train 60000 --val 5000 --seed 13   # writes data/*.jsonl, check SHA-256s vs data/summary.json
 python train.py --seed 13                                   # ~32 min on an RTX 3050 Laptop
 python evaluate.py --ckpt checkpoints/best                  # metrics.json + test_predictions.jsonl
-pytest -q                                                   # data + metric tests (also run in CI)
+pytest -q                                                   # data, metric and model smoke tests (also run in CI)
 ```
 
 The run is seeded, but CUDA kernels and fp16 are not bit-deterministic, so a re-run will land
