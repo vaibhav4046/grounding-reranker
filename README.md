@@ -73,7 +73,7 @@ predictions file:
 | GPU fp16, batch 1 (RTX 3050 Laptop) | 13.3 ms | 22.8 ms |
 | GPU fp16, batch 64 | 465 pairs/s | – |
 | CPU fp32, batch 1 (Intel laptop CPU, 8 torch threads) | 63.4 ms | 82.9 ms |
-| Lexical baseline, batch 1 | 0.31 ms | 0.34 ms |
+| Lexical baseline, batch 1 | 0.17 ms | 0.35 ms |
 
 The GPU was shared with another process during measurement, so treat these as upper bounds.
 
