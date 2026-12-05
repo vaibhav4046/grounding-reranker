@@ -1,5 +1,7 @@
 # grounding-reranker
 
+[![tests](https://github.com/vaibhav4046/grounding-reranker/actions/workflows/tests.yml/badge.svg)](https://github.com/vaibhav4046/grounding-reranker/actions/workflows/tests.yml)
+
 A small PyTorch cross-encoder that answers one question: **does this cited passage actually
 support this claim?** A RAG system with claim-level citations needs this check after
 retrieval, because a passage can be on-topic and still not back the sentence that cites it.
@@ -56,8 +58,10 @@ Accuracy by original label (fine-tuned): SUPPORTS 0.910, REFUTES 0.913, NOT ENOU
 It is similar on real Wikipedia revisions (0.907) and synthetic claims (0.909).
 
 **Stricter thresholds.** If a false "supported" costs more than a false alarm, which is usual
-for citations, raise the threshold. These figures come from the rounded probabilities in the
-predictions file:
+for citations, raise the threshold. These figures come from the rounded probabilities in
+`results/test_predictions.jsonl`. That file is gitignored and not committed, so this table is
+not backed by a file in the repo; `python evaluate.py --ckpt checkpoints/best` with the v0.1.0
+weights regenerates it:
 
 | Threshold | Precision | Recall | Accuracy |
 |---|---|---|---|
@@ -73,7 +77,7 @@ predictions file:
 | GPU fp16, batch 1 (RTX 3050 Laptop) | 13.3 ms | 22.8 ms |
 | GPU fp16, batch 64 | 465 pairs/s | – |
 | CPU fp32, batch 1 (Intel laptop CPU, 8 torch threads) | 63.4 ms | 82.9 ms |
-| Lexical baseline, batch 1 | 0.31 ms | 0.34 ms |
+| Lexical baseline, batch 1 | 0.17 ms | 0.35 ms |
 
 The GPU was shared with another process during measurement, so treat these as upper bounds.
 
@@ -118,7 +122,7 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 python prepare_data.py --train 60000 --val 5000 --seed 13   # writes data/*.jsonl, check SHA-256s vs data/summary.json
 python train.py --seed 13                                   # ~32 min on an RTX 3050 Laptop
 python evaluate.py --ckpt checkpoints/best                  # metrics.json + test_predictions.jsonl
-pytest -q                                                   # data + metric tests (also run in CI)
+pytest -q                                                   # data, metric and model smoke tests (also run in CI)
 ```
 
 The run is seeded, but CUDA kernels and fp16 are not bit-deterministic, so a re-run will land
