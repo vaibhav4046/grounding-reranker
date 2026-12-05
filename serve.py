@@ -4,8 +4,8 @@ python serve.py --port 8765
 POST /score  {"pairs": [{"claim": "...", "passage": "..."}]}
   -> {"scores": [0.93, ...], "model": "...", "threshold": 0.5}
 GET /health -> {"ok": true}
-Binds to 127.0.0.1 only. ponytail: single-threaded stdlib server, swap for a real
-ASGI server if it ever takes concurrent traffic.
+Binds to 127.0.0.1 only. Single-threaded stdlib server, meant for local use; put it
+behind a real ASGI server for production or concurrent traffic.
 """
 import argparse
 import json
